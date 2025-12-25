@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Riya 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(180deg,#ff5f9e,#ff9ccf);
+font-family:'Segoe UI',sans-serif;
+overflow:hidden;
+color:white;
+}
+
+/* SNOW */
+.snow{
+position:fixed;
+top:-10px;
+animation:fall linear infinite;
+opacity:.9;
+}
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+/* FIREWORK */
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+border-radius:50%;
+pointer-events:none;
+animation:boom 1.8s ease-out forwards;
+}
+@keyframes boom{
+0%{transform:scale(0);opacity:1;}
+100%{transform:scale(22);opacity:0;}
+}
+
+/* BOX */
+.box{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(.95);
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(14px);
+padding:28px;
+width:92%;
+max-width:420px;
+border-radius:28px;
+box-shadow:0 0 40px rgba(255,105,180,.9);
+text-align:center;
+animation:pop .6s forwards;
+}
+@keyframes pop{
+to{transform:translate(-50%,-50%) scale(1);}
+}
+
+.hidden{display:none;}
+
+h1{
+font-size:26px;
+text-shadow:0 0 14px white;
+}
+
+p{
+font-size:17px;
+line-height:1.6;
+}
+
+/* BUTTON */
+.btn{
+margin:14px 6px 0;
+padding:12px 26px;
+border-radius:30px;
+border:none;
+font-size:16px;
+background:white;
+color:#ff3f7f;
+cursor:pointer;
+box-shadow:0 0 18px rgba(255,255,255,.9);
+transition:.2s;
+}
+.btn:active{transform:scale(.95);}
+
+/* FLOAT ICON */
+.big{
+font-size:78px;
+animation:float 2.2s infinite;
+filter:drop-shadow(0 0 18px white);
+}
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-14px);}
+}
+
+/* NAME */
+.name{
+font-size:36px;
+letter-spacing:2px;
+margin-top:10px;
+animation:pulse 2s infinite;
+text-shadow:
+0 0 10px #fff,
+0 0 20px #ff9ccf,
+0 0 40px #ff5f9e;
+}
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.08);}
+}
+
+/* TYPING */
+.typing{
+border-right:2px solid white;
+white-space:nowrap;
+overflow:hidden;
+width:0;
+animation:typing 2.5s steps(10) forwards;
+}
+@keyframes typing{
+to{width:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SNOW -->
+<script>
+for(let i=0;i<45;i++){
+let s=document.createElement("div");
+s.className="snow";
+s.innerHTML="❄";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(4+Math.random()*6)+"s";
+s.style.fontSize=(10+Math.random()*18)+"px";
+document.body.appendChild(s);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div id="q1" class="box">
+<div class="big">🎄</div>
+<h1>Hey Riya ✨</h1>
+<p>Are you feeling excited right now? 💖</p>
+<button class="btn" onclick="next('q1','q2')">Yes 😄</button>
+<button class="btn" onclick="next('q1','q2')">A little 😊</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="q2" class="box hidden">
+<div class="big">🎅</div>
+<h1>Ho Ho Ho 🎅</h1>
+<p>Do you like cute surprises? 🎁</p>
+<button class="btn" onclick="next('q2','q3')">Yes 🎁</button>
+<button class="btn" onclick="next('q2','q3')">Of course 💕</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="q3" class="box hidden">
+<div class="big">🎁</div>
+<h1>Almost There ❤️</h1>
+<p>Ready to open your Christmas gift? 🎄</p>
+<button class="btn" onclick="next('q3','gift')">Open 🎄</button>
+</div>
+
+<!-- GIFT -->
+<div id="gift" class="box hidden">
+<div class="big">🎁</div>
+<h1>Your Gift ✨</h1>
+<button class="btn" onclick="openGift()">Open 🎁</button>
+</div>
+
+<!-- FINAL -->
+<div id="surprise" class="box hidden">
+<h1>🎄 Merry Christmas 🎄</h1>
+<div class="name typing">Riya 💖</div>
+<p>
+May your Christmas be filled with love,<br>
+smiles and magical moments ✨🎆
+</p>
+</div>
+
+<script>
+function next(a,b){
+document.getElementById(a).style.display="none";
+document.getElementById(b).style.display="block";
+}
+
+function fireworks(){
+for(let i=0;i<22;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left=(50+(Math.random()*40-20))+"vw";
+f.style.top=(40+(Math.random()*30-15))+"vh";
+f.style.background=`hsl(${Math.random()*360},100%,70%)`;
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1800);
+}
+}
+
+function openGift(){
+document.getElementById("gift").style.display="none";
+document.getElementById("surprise").style.display="block";
+fireworks();
+setInterval(fireworks,2000);
+}
+</script>
+
+</body>
+</html>
